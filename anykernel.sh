@@ -4,7 +4,7 @@
 ### AnyKernel setup
 # begin properties
 properties() { '
-kernel.string=Custom Kernel by yassshhhh15
+kernel.string=Custom Kernel by yassshhhhh15
 do.devicecheck=1
 do.modules=0
 do.systemless=1
