@@ -4,7 +4,7 @@
 ### AnyKernel setup
 # begin properties
 properties() { '
-kernel.string=perf by YOGRaJ
+kernel.string=Linux 4.19 | ColorOS 17
 do.devicecheck=1
 do.modules=0
 do.systemless=1
