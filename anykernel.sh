@@ -39,19 +39,6 @@ patch_vbmeta_flag=auto;
 # boot install
 dump_boot; # use split_boot to skip ramdisk unpack, e.g. for devices with init_boot ramdisk
 
-# keep a copy of the boot image that worked before the first 6.18 flash
-backup=/data/media/0/boot-before-6.18.img;
-if [ -s $backup ]; then
-  ui_print " " "Boot backup kept: $backup";
-elif grep -q " /data " /proc/mounts && [ -d /data/media/0 ] && cp -f $bootimg $backup && sync && cmp -s $bootimg $backup; then
-  chown 1023:1023 $backup;
-  chmod 664 $backup;
-  ui_print " " "Boot backup saved: $backup";
-else
-  rm -f $backup;
-  ui_print " " "WARNING: could not back up the old boot image!";
-fi;
-
 # the kernel brings its own options, drop those of older kernels that win over them
 for option in console= earlycon= video=vfb: msm_rtb.filter= log_buf_len= firmware_class.path=; do
   sed -i -e ":a" -e "/^cmdline=/s;\([= ]\)$option[^ ]* *;\1;" -e "ta" $split_img/header;
