@@ -46,5 +46,9 @@ done;
 
 vbmeta_disable_verification;
 
+# Image has its device trees inside. Drop the copy that is cut from the old
+# kernel, or every flash makes the boot image bigger until it does not fit.
+rm -f $split_img/kernel_dtb;
+
 write_boot;
 
